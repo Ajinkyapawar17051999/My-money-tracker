@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#164e78">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Money Tracker">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <title>My Money Tracker</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #182334;
+      --muted: #627086;
+      --line: #d8e1ea;
+      --panel: #ffffff;
+      --page: #eef4f7;
+      --blue: #1f6f9c;
+      --blue-deep: #164e78;
+      --blue-soft: #e7f2fb;
+      --mint: #dff5eb;
+      --mint-ink: #17633f;
+      --warn: #fff0d6;
+      --warn-ink: #8a4c00;
+      --shadow: 0 18px 50px rgba(27, 53, 79, 0.18);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, rgba(31, 111, 156, 0.18), transparent 34rem),
+        linear-gradient(135deg, #f7fbfd 0%, var(--page) 56%, #f1f5ee 100%);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    main {
+      width: min(100%, 430px);
+    }
+
+    .phone {
+      background: #0e1825;
+      border-radius: 38px;
+      padding: 11px;
+      box-shadow: var(--shadow);
+    }
+
+    .screen {
+      min-height: 820px;
+      max-height: calc(100vh - 70px);
+      overflow-y: auto;
+      background: var(--page);
+      border-radius: 29px;
+      scrollbar-width: none;
+    }
+
+    .screen::-webkit-scrollbar {
+      display: none;
+    }
+
+    header {
+      color: #ffffff;
+      background:
+        linear-gradient(155deg, rgba(22, 78, 120, 0.98), rgba(31, 111, 156, 0.92)),
+        #164e78;
+      padding: 30px 22px 24px;
+      border-radius: 29px 29px 0 0;
+    }
+
+    .eyebrow {
+      margin: 0 0 9px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.82;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .hero-value {
+      margin-top: 22px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 18px;
+    }
+
+    .hero-value span {
+      display: block;
+      font-size: 13px;
+      opacity: 0.82;
+    }
+
+    .hero-value strong {
+      display: block;
+      margin-top: 4px;
+      font-size: clamp(34px, 12vw, 46px);
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .content {
+      padding: 16px;
+    }
+
+    section {
+      margin-bottom: 14px;
+      background: var(--panel);
+      border: 1px solid rgba(133, 151, 171, 0.26);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(43, 74, 105, 0.08);
+    }
+
+    .section-title {
+      margin: 0;
+      padding: 15px 16px;
+      color: #ffffff;
+      background: var(--blue);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .fields,
+    .rows {
+      padding: 8px 0;
+    }
+
+    label,
+    .row {
+      min-height: 58px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    label:last-child,
+    .row:last-child {
+      border-bottom: 0;
+    }
+
+    .label-text,
+    .row span {
+      min-width: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.25;
+    }
+
+    input {
+      width: 112px;
+      min-height: 42px;
+      border: 1px solid #9ec8e4;
+      background: var(--blue-soft);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 8px 10px;
+      text-align: right;
+      font: inherit;
+      font-weight: 800;
+      outline: 0;
+    }
+
+    input:focus {
+      border-color: var(--blue-deep);
+      box-shadow: 0 0 0 4px rgba(31, 111, 156, 0.15);
+    }
+
+    output {
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 850;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .recommendation {
+      padding: 16px;
+    }
+
+    .message {
+      margin: 0;
+      padding: 16px;
+      border-radius: 18px;
+      background: var(--mint);
+      color: var(--mint-ink);
+      font-size: 18px;
+      line-height: 1.25;
+      font-weight: 850;
+    }
+
+    .message.warn {
+      background: var(--warn);
+      color: var(--warn-ink);
+    }
+
+    .note {
+      margin: 14px 3px 4px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    @media (max-width: 460px) {
+      body {
+        display: block;
+        padding: 0;
+        background: var(--page);
+      }
+
+      main,
+      .phone,
+      .screen {
+        width: 100%;
+        min-height: 100vh;
+      }
+
+      .phone {
+        padding: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background: var(--page);
+      }
+
+      .screen {
+        max-height: none;
+        border-radius: 0;
+      }
+
+      header {
+        border-radius: 0 0 24px 24px;
+        padding-top: calc(24px + env(safe-area-inset-top));
+      }
+    }
+  </style>
+</head>
+<body>
+  <main aria-label="My Money Tracker">
+    <div class="phone">
+      <div class="screen">
+        <header>
+          <p class="eyebrow">My Money Tracker</p>
+          <h1>Money available until month end</h1>
+          <div class="hero-value">
+            <span>Balance + future income</span>
+            <strong id="moneyAvailableHero">₹0</strong>
+          </div>
+        </header>
+
+        <div class="content">
+          <section aria-labelledby="inputs-title">
+            <h2 class="section-title" id="inputs-title">Step 1: Your Inputs</h2>
+            <div class="fields">
+              <label>
+                <span class="label-text">Pocket Money Amount</span>
+                <input id="pocketAmount" type="number" inputmode="numeric" min="0" step="1" value="8000">
+              </label>
+              <label>
+                <span class="label-text">Pocket Money Credit Day</span>
+                <input id="pocketDay" type="number" inputmode="numeric" min="1" max="31" step="1" value="2">
+              </label>
+              <label>
+                <span class="label-text">Salary Amount</span>
+                <input id="salaryAmount" type="number" inputmode="numeric" min="0" step="1" value="17700">
+              </label>
+              <label>
+                <span class="label-text">Salary Credit Day</span>
+                <input id="salaryDay" type="number" inputmode="numeric" min="1" max="31" step="1" value="10">
+              </label>
+              <label>
+                <span class="label-text">Current Bank Balance</span>
+                <input id="bankBalance" type="number" inputmode="numeric" min="0" step="1" value="2900">
+              </label>
+            </div>
+          </section>
+
+          <section aria-labelledby="calculations-title">
+            <h2 class="section-title" id="calculations-title">Step 2: Automatic Calculations</h2>
+            <div class="rows">
+              <div class="row"><span>Today's Date</span><output id="todayDate"></output></div>
+              <div class="row"><span>Days in This Month</span><output id="daysInMonth"></output></div>
+              <div class="row"><span>Days Elapsed So Far</span><output id="daysElapsed"></output></div>
+              <div class="row"><span>Days Remaining in This Month</span><output id="daysRemaining"></output></div>
+              <div class="row"><span>Total Monthly Income</span><output id="totalIncome"></output></div>
+              <div class="row"><span>Your Everyday Allowance</span><output id="everydayAllowance"></output></div>
+              <div class="row"><span>Pocket Money Not Yet Credited</span><output id="pocketFuture"></output></div>
+              <div class="row"><span>Salary Not Yet Credited</span><output id="salaryFuture"></output></div>
+              <div class="row"><span>Total Income Still Coming</span><output id="totalFuture"></output></div>
+              <div class="row"><span>Money Available Until Month End</span><output id="moneyAvailable"></output></div>
+              <div class="row"><span>Your New Per-Day Allowance</span><output id="newPerDay"></output></div>
+              <div class="row"><span>Balance Needed Today</span><output id="balanceNeeded"></output></div>
+              <div class="row"><span>Shortfall</span><output id="shortfall"></output></div>
+              <div class="row"><span>Zero-Spend Days Needed</span><output id="zeroSpendDays"></output></div>
+            </div>
+          </section>
+
+          <section aria-labelledby="recommendation-title">
+            <h2 class="section-title" id="recommendation-title">Step 3: What Should You Do</h2>
+            <div class="recommendation">
+              <p class="message" id="recommendation"></p>
+            </div>
+          </section>
+
+          <p class="note">Update your Current Bank Balance whenever you check it. Every number above recalculates instantly.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const fields = {
+      pocketAmount: document.querySelector("#pocketAmount"),
+      pocketDay: document.querySelector("#pocketDay"),
+      salaryAmount: document.querySelector("#salaryAmount"),
+      salaryDay: document.querySelector("#salaryDay"),
+      bankBalance: document.querySelector("#bankBalance")
+    };
+
+    const money = new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency: "INR",
+      maximumFractionDigits: 0
+    });
+
+    const dateFormat = new Intl.DateTimeFormat("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric"
+    });
+
+    function numericValue(input) {
+      return Number(input.value) || 0;
+    }
+
+    function wholeRupees(value) {
+      return money.format(Math.round(value));
+    }
+
+    function calculate() {
+      const today = new Date();
+      const year = today.getFullYear();
+      const month = today.getMonth();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const daysElapsed = today.getDate();
+      const daysRemaining = daysInMonth - daysElapsed + 1;
+
+      const pocketAmount = numericValue(fields.pocketAmount);
+      const pocketDay = numericValue(fields.pocketDay);
+      const salaryAmount = numericValue(fields.salaryAmount);
+      const salaryDay = numericValue(fields.salaryDay);
+      const bankBalance = numericValue(fields.bankBalance);
+
+      const totalIncome = pocketAmount + salaryAmount;
+      const everydayAllowance = totalIncome / daysInMonth;
+      const pocketFuture = daysElapsed < pocketDay ? pocketAmount : 0;
+      const salaryFuture = daysElapsed < salaryDay ? salaryAmount : 0;
+      const totalFuture = pocketFuture + salaryFuture;
+      const moneyAvailable = bankBalance + totalFuture;
+      const newPerDay = moneyAvailable / daysRemaining;
+      const balanceNeeded = Math.max(0, everydayAllowance * daysRemaining - totalFuture);
+      const shortfall = Math.max(0, balanceNeeded - bankBalance);
+      const zeroSpendDays = shortfall === 0 ? 0 : Math.ceil(shortfall / everydayAllowance);
+
+      document.querySelector("#todayDate").value = dateFormat.format(today);
+      document.querySelector("#daysInMonth").value = daysInMonth;
+      document.querySelector("#daysElapsed").value = daysElapsed;
+      document.querySelector("#daysRemaining").value = daysRemaining;
+      document.querySelector("#totalIncome").value = wholeRupees(totalIncome);
+      document.querySelector("#everydayAllowance").value = wholeRupees(everydayAllowance);
+      document.querySelector("#pocketFuture").value = wholeRupees(pocketFuture);
+      document.querySelector("#salaryFuture").value = wholeRupees(salaryFuture);
+      document.querySelector("#totalFuture").value = wholeRupees(totalFuture);
+      document.querySelector("#moneyAvailable").value = wholeRupees(moneyAvailable);
+      document.querySelector("#moneyAvailableHero").textContent = wholeRupees(moneyAvailable);
+      document.querySelector("#newPerDay").value = wholeRupees(newPerDay);
+      document.querySelector("#balanceNeeded").value = wholeRupees(balanceNeeded);
+      document.querySelector("#shortfall").value = wholeRupees(shortfall);
+      document.querySelector("#zeroSpendDays").value = zeroSpendDays;
+
+      const message = document.querySelector("#recommendation");
+      message.classList.toggle("warn", shortfall > 0);
+      message.textContent = shortfall === 0
+        ? `You can spend ${wholeRupees(newPerDay)} today`
+        : `Spend ₹0 for ${zeroSpendDays} day(s) to get back on track`;
+    }
+
+    Object.values(fields).forEach((field) => field.addEventListener("input", calculate));
+    calculate();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
